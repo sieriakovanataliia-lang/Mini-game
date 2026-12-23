@@ -23,6 +23,23 @@ const nextBtn      = document.getElementById("next-btn");
 
 // Functions
   // Start a new game
+function startGame() {
+  quiz= [];     // empty list
+  current = 0;  // start from the first question
+  score = 0;    // score starts from 0
+  //Loop to get 10 questions from data base
+  while(quiz.length < 10) {
+    const randomIndex = Math.floor(Math.random() * quiz.length);// random number out of 100
+    const question = questions[randomIndex]; // take question with this number
+    if (!quiz.includes(question)){           // check if it is not already chosen
+      quiz.push(question);                   // add question
+    }
+  }
+  startScreen.classList.add("hidden"); // hide start screen
+  quizScreen.classList.remove("hidden"); // show quiz screen
+  showQuestion(); // show 1st question
+
+}
   // Show the current question and its options
   // Player clicks an option
   // Player clicks "Next question"
