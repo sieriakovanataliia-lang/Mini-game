@@ -4,7 +4,7 @@ let current = 0;        // number of the current question (starts from 0)
 let score = 0;          // player's points
 let selected = null;       // which option the player chose (0, 1 or 2)
 
-const POINTS_PER_ANSWER = 10;
+const pointsPerAnswer = 10;
 
 // Page elements
 const startScreen  = document.getElementById("start-screen");
@@ -26,12 +26,14 @@ const nextBtn      = document.getElementById("next-btn");
 // Connections to the clicks
 
 startBtn.addEventListener("click", startGame);
+nextBtn.addEventListener("click", nextQuestion);
+
 option0.addEventListener("click", () => selectOption(0, option0));
 option1.addEventListener("click", () => selectOption(1, option1));
 option2.addEventListener("click", () => selectOption(2, option2));
 
-// Functions
-  // Start a new game
+// _______________________Functions____________________________________________
+  //Start a new game
 function startGame() {
   quiz= [];     // empty list
   current = 0;  // start from the first question
@@ -68,8 +70,10 @@ function showQuestion() {
   option1.classList.remove("selected");
   option2.classList.remove("selected");
 
+  btn.classList.add("selected");
 
-  nextBtn.disabled = true;
+
+  nextBtn.disabled = false;
 }
   // Player clicks an option
   // Player clicks "Next question"
