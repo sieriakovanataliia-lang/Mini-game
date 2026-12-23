@@ -21,6 +21,8 @@ const nextBtn      = document.getElementById("next-btn");
 
 // Buttons (what happens on click)
 
+startBtn.addEventListener("click", startGame);
+
 // Functions
   // Start a new game
 function startGame() {
@@ -29,7 +31,7 @@ function startGame() {
   score = 0;    // score starts from 0
   //Loop to get 10 questions from data base
   while(quiz.length < 10) {
-    const randomIndex = Math.floor(Math.random() * quiz.length);// random number out of 100
+    const randomIndex = Math.floor(Math.random() * questions.length);// random number out of 100
     const question = questions[randomIndex]; // take question with this number
     if (!quiz.includes(question)){           // check if it is not already chosen
       quiz.push(question);                   // add question
@@ -41,6 +43,14 @@ function startGame() {
 
 }
   // Show the current question and its options
+function showQuestion() {
+  const item = quiz[current];
+
+  progressLbl.textContent = `Question ${current + 1} of ${quiz.length}`;
+  questionText.textContent = item.q;
+
+  nextBtn.disabled = false;
+}
   // Player clicks an option
   // Player clicks "Next question"
   // Show the final score
