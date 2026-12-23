@@ -10,6 +10,15 @@ const POINTS_PER_ANSWER = 10;
 const startScreen  = document.getElementById("start-screen");
 const quizScreen   = document.getElementById("quiz-screen");
 const resultScreen = document.getElementById("result-screen");
+
+const progressLbl  = document.getElementById("progress-label");
+const questionText = document.getElementById("question-text");
+const optionsBox   = document.getElementById("options");
+const scoreText    = document.getElementById("score");
+
+const startBtn     = document.getElementById("start-btn");
+const nextBtn      = document.getElementById("next-btn");
+
 // Buttons (what happens on click)
 
 // Functions
