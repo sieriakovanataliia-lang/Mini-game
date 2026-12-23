@@ -13,15 +13,22 @@ const resultScreen = document.getElementById("result-screen");
 
 const progressLbl  = document.getElementById("progress-label");
 const questionText = document.getElementById("question-text");
-const optionsBox   = document.getElementById("options");
+
+const option0 = document.getElementById("option-0");
+const option1 = document.getElementById("option-1");
+const option2 = document.getElementById("option-2");
+
 const scoreText    = document.getElementById("score");
 
 const startBtn     = document.getElementById("start-btn");
 const nextBtn      = document.getElementById("next-btn");
 
-// Buttons (what happens on click)
+// Connections to the clicks
 
 startBtn.addEventListener("click", startGame);
+option0.addEventListener("click", () => selectOption(0, option0));
+option1.addEventListener("click", () => selectOption(1, option1));
+option2.addEventListener("click", () => selectOption(2, option2));
 
 // Functions
   // Start a new game
@@ -43,13 +50,26 @@ function startGame() {
 
 }
   // Show the current question and its options
+    // get question from quiz list
 function showQuestion() {
   const item = quiz[current];
 
   progressLbl.textContent = `Question ${current + 1} of ${quiz.length}`;
   questionText.textContent = item.q;
 
-  nextBtn.disabled = false;
+  // show options
+  // Put each option text on its button
+  option0.textContent = item.options[0];
+  option1.textContent = item.options[1];
+  option2.textContent = item.options[2];
+
+// Remove the highlight left from the previous question
+  option0.classList.remove("selected");
+  option1.classList.remove("selected");
+  option2.classList.remove("selected");
+
+
+  nextBtn.disabled = true;
 }
   // Player clicks an option
   // Player clicks "Next question"
